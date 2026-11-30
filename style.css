@@ -588,9 +588,10 @@ p {
 }
 
 .menu-intro-text {
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   margin-bottom: 2rem;
 }
 
@@ -953,7 +954,7 @@ p {
 }
 
 /* --------------------------------------------------------------------------
-   13. Guest Reviews Section (Clean & Authentic, No 5-star clutter)
+   13. Guest Reviews from Yandex Maps
    -------------------------------------------------------------------------- */
 .reviews-section {
   background-color: var(--bg-secondary);
@@ -967,45 +968,27 @@ p {
   margin: 0 auto 3.5rem;
 }
 
-.reviews-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.review-card {
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-surface);
-  padding: 1.75rem;
+.reviews-widget {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
-.review-quote {
-  font-family: var(--font-heading);
-  font-size: 1.1875rem;
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
+.reviews-frame {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
 }
 
-.review-author {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-top: 1px solid var(--border-color);
-  padding-top: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--text-secondary);
-}
 
-.review-author-name {
-  font-weight: 700;
-  color: var(--text-primary);
+.reviews-widget .btn {
+  white-space: normal;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -1236,9 +1219,6 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .reviews-cards-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 840px) {
@@ -1355,6 +1335,10 @@ p {
 }
 
 @media (max-width: 360px) {
+  .reviews-section > .container {
+    padding-inline: 10px;
+  }
+
   .hero {
     padding-top: 2rem;
   }
