@@ -17,13 +17,19 @@ function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
 
-  window.addEventListener('scroll', () => {
+  const updateHeader = () => {
+    const safeTop = Number.parseFloat(getComputedStyle(header).top) || 0;
+    header.classList.toggle('stuck', header.getBoundingClientRect().top <= safeTop + 1);
     if (window.scrollY > 30) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-  }, { passive: true });
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('resize', updateHeader);
 }
 
 /* --------------------------------------------------------------------------
