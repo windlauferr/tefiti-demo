@@ -77,15 +77,15 @@ body {
   position: relative;
 }
 
-/* Subtle Paper Texture Overlay */
+/* Keep the paper texture in the document so Safari can sample the pinned header. */
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(rgba(58, 35, 28, 0.02) 1px, transparent 0);
   background-size: 24px 24px;
-  z-index: 9999;
+  z-index: 1;
 }
 
 img {
@@ -1248,12 +1248,16 @@ p {
     --header-safe-top: env(safe-area-inset-top, 0px);
   }
 
+  .site-header.scrolled {
+    background-color: var(--bg-base);
+    backdrop-filter: none;
+    transition: none;
+  }
+
   .site-header.stuck {
     position: fixed;
     inset: 0 0 auto;
     padding-top: var(--header-safe-top);
-    background-color: var(--bg-base);
-    backdrop-filter: none;
   }
 
   .site-header.stuck + main {
