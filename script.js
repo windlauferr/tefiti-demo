@@ -4,10 +4,15 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Telegram's native web view exposes its browser bridge before page scripts run.
+  const telegramBrowser = typeof window.TelegramWebviewProxy?.postEvent === 'function';
+  const useContainedScroll = telegramBrowser || new URLSearchParams(location.search).get('view') === 'telegram';
+  if (useContainedScroll) document.documentElement.classList.add('contained-scroll');
+
   initMobileNav();
-  initHeaderScroll();
+  if (!useContainedScroll) initHeaderScroll();
   initMenuFilters();
-  initSmoothScroll();
+  initSmoothScroll(useContainedScroll ? document.body : window);
 });
 
 /* --------------------------------------------------------------------------
@@ -97,13 +102,13 @@ function initMenuFilters() {
 /* --------------------------------------------------------------------------
    4. Smooth Navigation & Active Anchor Tracking
    -------------------------------------------------------------------------- */
-function initSmoothScroll() {
+function initSmoothScroll(scrollContainer) {
   const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
   const sections = document.querySelectorAll('section[id]');
 
-  window.addEventListener('scroll', () => {
+  scrollContainer.addEventListener('scroll', () => {
     let currentId = '';
-    const scrollPos = window.scrollY + 120;
+    const scrollPos = (scrollContainer === window ? window.scrollY : scrollContainer.scrollTop) + 120;
 
     sections.forEach(section => {
       const top = section.offsetTop;

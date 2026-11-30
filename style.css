@@ -1371,8 +1371,29 @@ p {
   }
 }
 
+/* Keep scrolling inside a clipped web layer when the native browser does not clip its scroll view. */
+html.contained-scroll {
+  overflow: hidden;
+}
+
+.contained-scroll body {
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  contain: paint;
+  overscroll-behavior: none;
+  scroll-behavior: smooth;
+}
+
+.contained-scroll .site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .contained-scroll body {
     scroll-behavior: auto;
   }
 }
