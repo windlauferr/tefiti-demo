@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tefiti — Кафе в Краснодаре | Кофе и десерты</title>
+  <meta name="description" content="Кафе «Тефити» в центре Краснодара. Спешелти-кофе, авторские напитки, свежие десерты и уютная атмосфера.">
+
+  <!-- Google Fonts: Strictly Cormorant Garamond, Plus Jakarta Sans, Space Mono (No Inter, Roboto, Arial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. Top Utility Bar (Strict Single Line: Schedule & Location)
+       ======================================================================= -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-schedule">
+        <span class="clock-icon">◷</span>
+        <span>График: Пн–Чт, Вс 09:00 — 22:00 · Пт–Сб 09:00 — 23:00</span>
+      </div>
+      <div class="top-contacts">
+        <span>г. Краснодар, ул. Красная, 98</span>
+        <a href="tel:+79618554770">+7 (961) 855-47-70</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. Site Header & Sticky Navigation (Single Line, Perfectly Aligned)
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-title">Tefiti</span>
+      </a>
+
+      <nav class="nav-menu" id="site-navigation" aria-label="Основная навигация">
+        <a href="#menu" class="nav-link">Меню</a>
+        <a href="#desserts" class="nav-link">Витрина</a>
+        <a href="#about" class="nav-link">О нас</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-toggle" aria-label="Меню сайта" aria-controls="site-navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         3. Hero Section (Real Photo from Yandex Maps)
+         ======================================================================= -->
+    <section class="section hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Пространство кофе, <em>живого света</em> и десертов
+          </h1>
+
+          <p class="hero-desc">
+            Уютное городское кафе в самом центре Краснодара с панорамными окнами на главную улицу. Свежая обжарка, классический и авторский кофе, натуральный чай и авторские десерты.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+            <a href="#contacts" class="btn btn-secondary">Как добраться</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">Краснодар</div>
+              <div class="hero-stat-label">ул. Красная, 98</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">09:00</div>
+              <div class="hero-stat-label">Открыты каждое утро</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <img src="assets/images/tefiti_yandex_1.jpg" alt="Фасад и панорамные окна кафе Тефити на ул. Красной, 98">
+            <div class="hero-image-caption">
+              <span class="mono-note">Кафе Тефити · Краснодар</span>
+              <span class="mono-note">ул. Красная, 98</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. Features Ribbon
+         ======================================================================= -->
+    <div class="features-ribbon">
+      <div class="container ribbon-track">
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Беспроводные зарядки на столах
+        </div>
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Быстрый Wi-Fi для работы
+        </div>
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Бесплатный стакан артезианской воды
+        </div>
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Dog-friendly кафе
+        </div>
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Зерно свежей спешелти обжарки
+        </div>
+        <div class="ribbon-item">
+          <span class="bullet">✦</span> Большие панорамные окна в пол
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         5. Menu Section (Real Tefiti Menu from Yandex Maps)
+         ======================================================================= -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        
+        <div class="menu-grid-layout">
+          <!-- Left Column: Manifesto & Real Interior Photo -->
+          <div class="menu-left-col">
+            <span class="eyebrow">Карта напитков</span>
+            <h2 class="menu-section-heading">Меню напитков</h2>
+            <p class="menu-intro-text">
+              Thoughtfully crafted coffee, ceremonial matcha, and seasonal drinks made with intentional ingredients that love you right back.
+            </p>
+
+            <div class="menu-featured-card">
+              <div class="menu-featured-img-wrap">
+                <img loading="lazy" src="assets/images/tefiti_yandex_3.jpg" alt="Интерьер и кофейный бар Тефити">
+              </div>
+              <div class="menu-featured-info">
+                <span class="mono-note">Tefiti coffee bar</span>
+                <span class="mono-note">estd. 2024</span>
+              </div>
+            </div>
+
+            <!-- Category filter navigation -->
+            <div class="menu-categories-nav">
+              <button class="category-pill active" aria-pressed="true" data-filter="all">Все напитки</button>
+              <button class="category-pill" aria-pressed="false" data-filter="coffee">Классика</button>
+              <button class="category-pill" aria-pressed="false" data-filter="signatures">Согрейся с Теф</button>
+              <button class="category-pill" aria-pressed="false" data-filter="cold">Холодные</button>
+              <button class="category-pill" aria-pressed="false" data-filter="tea">Чай</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Real Menu Categories List -->
+          <div class="menu-right-col">
+            
+            <!-- Category: Классика -->
+            <div class="menu-category-block" data-category="coffee">
+              <h3 class="menu-category-title">
+                Классика
+                <span>Specialty Coffee</span>
+              </h3>
+              <div class="menu-items-list">
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Эспрессо</span>
+                    <span class="menu-item-price">170 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Чистый баланс какао, темных ягод и плотного тела, 200 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Американо</span>
+                    <span class="menu-item-price">170 / 250 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Двойной эспрессо и чистая артезианская вода, 200 / 300 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Фильтр кофе</span>
+                    <span class="menu-item-price">200 / 230 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Батч-брю на зерне единого происхождения, 200 / 300 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Флэт Уайт</span>
+                    <span class="menu-item-price">240 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Насыщенный двойной шот, бархатистая микропена, 200 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Капучино</span>
+                    <span class="menu-item-price">210 / 260 / 280 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Глянцевая молочная пена, нежный баланс, 200 / 300 / 400 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Латте</span>
+                    <span class="menu-item-price">260 / 280 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Мягкий молочный кофе, 300 / 400 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Раф</span>
+                    <span class="menu-item-price">270 / 330 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Эспрессо, взбитый со сливочным кремом и ванильным сахаром</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Матча Латте</span>
+                    <span class="menu-item-price">300 / 340 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Церемониальная зеленая матча на нежном молоке, 300 / 400 мл</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Согрейся с Теф -->
+            <div class="menu-category-block" data-category="signatures">
+              <h3 class="menu-category-title">
+                Согрейся с Теф
+                <span>Фирменные рецепты</span>
+              </h3>
+              <div class="menu-items-list">
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">
+                      Латте Апельсин-Пломбир
+                      <span class="badge-tag badge-hit">Хит</span>
+                    </span>
+                    <span class="menu-item-price">330 / 360 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Цитрусовый сок, сливочный пломбир, эспрессо, 300 / 400 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">
+                      Латте Фисташка
+                      <span class="badge-tag badge-matcha">Топ</span>
+                    </span>
+                    <span class="menu-item-price">360 / 410 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Натуральная сицилийская фисташковая паста, эспрессо, крем</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Раф Табак-Ваниль</span>
+                    <span class="menu-item-price">350 / 390 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Авторский благородный бленд с пряными нотами древесной ванили</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Раф Груша-Дорблю</span>
+                    <span class="menu-item-price">350 / 390 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Спелая томленая груша и пикантный благородный сыр дорблю</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Раф Халва</span>
+                    <span class="menu-item-price">330 / 370 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Натуральная кунжутная тахинная халва и нежные сливки</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Пряный Бамбл</span>
+                    <span class="menu-item-price">350 / 390 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Апельсин, гранат, вишня, эспрессо и согревающие пряности</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Холодная классика & Освежись -->
+            <div class="menu-category-block" data-category="cold">
+              <h3 class="menu-category-title">
+                Холодная классика
+                <span>Освежающие напитки</span>
+              </h3>
+              <div class="menu-items-list">
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Айс Латте</span>
+                    <span class="menu-item-price">260 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Эспрессо, холодное молоко, кубики льда, 350 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Эспрессо Тоник</span>
+                    <span class="menu-item-price">300 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Сухой тоник, свежий шот эспрессо, долька цитруса, 350 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Бамбл (апельсин, гранат, вишня)</span>
+                    <span class="menu-item-price">300 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Слоистый холодный напиток на натуральном соке с эспрессо</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Айс Матча</span>
+                    <span class="menu-item-price">300 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Взбитая японская матча со льдом и молоком, 350 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Лимонад Манго-Маракуйя</span>
+                    <span class="menu-item-price">330 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Натуральное фруктовое пюре, газация, свежая мята, 350 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Лимонад Имбирный Бум</span>
+                    <span class="menu-item-price">280 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Свежий сок имбиря, лимонный кордиал, лед, 350 мл</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Чай & Дополнительно -->
+            <div class="menu-category-block" data-category="tea">
+              <h3 class="menu-category-title">
+                Чай & Опции
+                <span>Сборы и настройки</span>
+              </h3>
+              <div class="menu-items-list">
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Облепиховый чай</span>
+                    <span class="menu-item-price">270 / 310 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Свежие ягоды облепихи, мед, апельсин, 300 / 400 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Имбирный чай</span>
+                    <span class="menu-item-price">270 / 310 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Корень имбиря, лимон, бадьян, корица, 300 / 400 мл</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Пина Колада б/а</span>
+                    <span class="menu-item-price">330 / 360 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Ананасовый сок, кокосовое молоко, тропический чай</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Листовой чай</span>
+                    <span class="menu-item-price">200 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Гречишный, молочный улун, ассам, эрл грей, поцелуй гейши</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Растительное молоко</span>
+                    <span class="menu-item-price">+90 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Овсяное, кокосовое, миндальное, фисташковое</div>
+                </div>
+
+                <div class="menu-item-row">
+                  <div class="menu-item-header">
+                    <span class="menu-item-name">Домашняя солёная карамель</span>
+                    <span class="menu-item-price">+60 ₽</span>
+                  </div>
+                  <div class="menu-item-desc">Карамель собственного приготовления на сливочном масле</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Organic Bottom Line and Hand-drawn Doodle -->
+        <div class="menu-bottom-divider">
+          <div class="menu-doodle-anchor">
+            <svg class="menu-doodle-svg" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="65" cy="62" rx="30" ry="10" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 52 35 L 50 60 C 50 66, 76 66, 76 60 L 78 35 Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 50 35 C 50 33, 78 33, 78 35" stroke-width="1.8"/>
+              <path d="M 57 25 L 61 35" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M 28 48 L 26 62 C 26 65, 40 65, 40 62 L 38 48 Z" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="33" cy="48" rx="5.5" ry="2" stroke-width="1.5"/>
+              <path d="M 38 52 C 43 52, 43 58, 38 59" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. Signature Desserts Showcase (Real Photos from Yandex Maps)
+         ======================================================================= -->
+    <section class="section desserts-showcase" id="desserts">
+      <div class="container">
+        
+        <div class="desserts-header">
+          <div>
+            <span class="eyebrow">Фирменная витрина</span>
+            <h2>Десерты Тефити</h2>
+          </div>
+          <p style="max-width: 480px;">
+            Свежие десерты ручной работы из нашей витрины. Авторская подача, свежие ягоды и натуральные ингредиенты.
+          </p>
+        </div>
+
+        <div class="desserts-grid">
+          
+          <div class="dessert-card">
+            <div class="dessert-card-img">
+              <img loading="lazy" src="assets/images/tefiti_yandex_15.jpg" alt="Десерт Морская ракушка с ягодами в кафе Тефити">
+            </div>
+            <div class="dessert-card-body">
+              <h3 class="dessert-card-title">Десерт «Морская ракушка»</h3>
+              <p class="dessert-card-desc">
+                Фирменная белоснежная безе-ракушка с легким сливочным кремом, спелой голубикой и садовой клубникой.
+              </p>
+              <div class="dessert-card-footer">
+                <span class="mono-note">Свежие ягоды</span>
+                <span class="dessert-price">Витрина</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dessert-card">
+            <div class="dessert-card-img">
+              <img loading="lazy" src="assets/images/tefiti_yandex_16.jpg" alt="Шоколадный торт с ягодами в Тефити">
+            </div>
+            <div class="dessert-card-body">
+              <h3 class="dessert-card-title">Шоколадный ягодный торт</h3>
+              <p class="dessert-card-desc">
+                Насыщенный темный бисквит, шоколадный крем-мусс, прослойка из лесных ягод и свежая малина с ежевикой.
+              </p>
+              <div class="dessert-card-footer">
+                <span class="mono-note">Бельгийский шоколад</span>
+                <span class="dessert-price">Витрина</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dessert-card">
+            <div class="dessert-card-img">
+              <img loading="lazy" src="assets/images/tefiti_yandex_8.jpg" alt="Фирменный десерт Тефити в стаканчике">
+            </div>
+            <div class="dessert-card-body">
+              <h3 class="dessert-card-title">Фирменный десерт «Тефити»</h3>
+              <p class="dessert-card-desc">
+                Нежный сливочный десерт с авторским фруктовым соусом и хрустящей разноцветной посыпкой в брендированном стакане.
+              </p>
+              <div class="dessert-card-footer">
+                <span class="mono-note">С собой и в зале</span>
+                <span class="dessert-price">Витрина</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dessert-card">
+            <div class="dessert-card-img">
+              <img loading="lazy" src="assets/images/tefiti_yandex_5.jpg" alt="Согревающий напиток с пряником">
+            </div>
+            <div class="dessert-card-body">
+              <h3 class="dessert-card-title">Сезонный спешл с пряником</h3>
+              <p class="dessert-card-desc">
+                Согревающий кофе с сушеной долькой апельсина, пряными специями и имбирным расписным печеньем.
+              </p>
+              <div class="dessert-card-footer">
+                <span class="mono-note">Сезонная коллекция</span>
+                <span class="dessert-price">Витрина</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. About Tefiti & Atmosphere Section
+         ======================================================================= -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        
+        <div class="about-photo-frame">
+          <div class="about-photo-wrap">
+            <img loading="lazy" src="assets/images/tefiti_yandex_18.jpg" alt="Зал кафе Тефити с видом на улицу Красную">
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Атмосфера и пространство</span>
+          <h2>Уютный свет и спокойный ритм на главной улице</h2>
+          <p class="story-text" style="margin-bottom: 1.25rem;">
+            «Тефити» создана как место приятной паузы среди суеты города. Большие панорамные окна наполняют пространство мягким дневным светом, открывая живой вид на главную пешеходную улицу Краснодара.
+          </p>
+          <p style="margin-bottom: 1.75rem;">
+            Мы продумали интерьер так, чтобы вам было комфортно в любое время дня: мягкие диваны, розетки и беспроводные зарядки для работы с ноутбуком, спокойная музыка и всегда приветливый сервис.
+          </p>
+
+          <div class="about-perks-grid">
+            <div class="perk-card">
+              <div class="perk-title">Беспроводные зарядки</div>
+              <div class="perk-desc">Зарядные модули на столиках и розетки для ноутбуков.</div>
+            </div>
+
+            <div class="perk-card">
+              <div class="perk-title">Бесплатная вода</div>
+              <div class="perk-desc">Чистая вода подается каждому гостю сразу после заказа.</div>
+            </div>
+
+            <div class="perk-card">
+              <div class="perk-title">Dog Friendly</div>
+              <div class="perk-desc">Мы всегда рады четвероногим друзьям и нальем водички.</div>
+            </div>
+
+            <div class="perk-card">
+              <div class="perk-title">Specialty зерно</div>
+              <div class="perk-desc">Чистый вкус кофе свежей обжарки без горечи и пережара.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. Guest Reviews Section (Authentic Quotes, No Star Ratings)
+         ======================================================================= -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        
+        <div class="reviews-header">
+          <span class="eyebrow">Мнения гостей</span>
+          <h2>Отзывы о кафе «Тефити»</h2>
+          <p>Впечатления жителей и гостей Краснодара с Яндекс Карт</p>
+        </div>
+
+        <div class="reviews-cards-grid">
+          
+          <div class="review-card">
+            <div class="review-quote">
+              «Потрясающий кофе без горечи, авторские десерты — настоящее произведение искусства! Очень эстетичный интерьер, напоминает Pinterest. Отдельное спасибо за беспроводные зарядки на столах!»
+            </div>
+            <div class="review-author">
+              <span class="review-author-name">Анна М.</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-quote">
+              «Одно из любимых мест в центре города. Приятная атмосфера, персонал всегда улыбчивый, чисто, играет спокойная ненавязчивая музыка. Отличное место как для работы, так и для встречи с друзьями.»
+            </div>
+            <div class="review-author">
+              <span class="review-author-name">Михаил С.</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-quote">
+              «Очень красивое и стильное кафе! Уютный интерьер, потрясающие десерты и авторский кофе. Большие панорамные окна создают особое уютное настроение. Обязательно вернемся!»
+            </div>
+            <div class="review-author">
+              <span class="review-author-name">Валерия К.</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. Contacts Section (Clean Cafe Contacts, No Booking Clutter)
+         ======================================================================= -->
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        
+        <div style="margin-bottom: 3rem;">
+          <span class="eyebrow">Ждем вас в гости</span>
+          <h2>Контакты</h2>
+          <p style="max-width: 580px;">
+            Кафе «Тефити» расположено на главной улице Краснодара. Заходите за свежим кофе, десертами или просто отдохнуть у панорамного окна.
+          </p>
+        </div>
+
+        <div class="contacts-layout">
+          
+          <div class="contacts-cards-col">
+            
+            <div class="contact-info-card">
+              <div class="contact-label">Адрес</div>
+              <div class="contact-value">г. Краснодар, ул. Красная, 98</div>
+              <div class="contact-sub">Центральный микрорайон, угол с ул. Горького</div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-label">График работы</div>
+              <div class="contact-value">Пн – Чт, Вс: 09:00 — 22:00</div>
+              <div class="contact-value" style="margin-top: 4px;">Пт – Сб: 09:00 — 23:00</div>
+              <div class="contact-sub">Без перерывов и выходных</div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-label">Телефон для связи</div>
+              <div class="contact-value phone-value">
+                <a href="tel:+79618554770" class="contact-phone-link">+7 (961) 855-47-70</a>
+              </div>
+              <div class="contact-sub">Звонки, вопросы по меню и напиткам</div>
+            </div>
+
+            <div class="contact-action-bar">
+              <a href="https://yandex.ru/maps/-/CXSBy6pP" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Маршрут в Яндекс Картах ↗
+              </a>
+              <a href="tel:+79618554770" class="btn btn-secondary">
+                Позвонить в кафе
+              </a>
+            </div>
+
+          </div>
+
+          <div class="contacts-visual-frame">
+            <div class="contacts-photo-wrap">
+              <img loading="lazy" src="assets/images/tefiti_yandex_7.jpg" alt="Кафе Тефити на улице Красной в Краснодаре">
+            </div>
+            <div class="contacts-caption">
+              <span>Кафе «Тефити»</span>
+              <span>Краснодар, ул. Красная, 98</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       10. Site Footer
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-title">Tefiti</span>
+          <p>
+            Городское кафе в центре Краснодара. Спешелти-кофе, свежие десерты и большие панорамные окна.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <div class="footer-col-title">Навигация</div>
+            <ul class="footer-nav-list">
+              <li><a href="#menu" class="footer-nav-link">Меню напитков</a></li>
+              <li><a href="#desserts" class="footer-nav-link">Витрина десертов</a></li>
+              <li><a href="#about" class="footer-nav-link">О нас</a></li>
+              <li><a href="#contacts" class="footer-nav-link">Контакты</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Локация</div>
+            <ul class="footer-nav-list">
+              <li><span class="footer-nav-link">ул. Красная, 98</span></li>
+              <li><span class="footer-nav-link">г. Краснодар</span></li>
+              <li><a href="tel:+79618554770" class="footer-nav-link">+7 (961) 855-47-70</a></li>
+              <li><a href="https://yandex.ru/maps/-/CXSBy6pP" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Яндекс Карты ↗</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">График работы</div>
+            <ul class="footer-nav-list">
+              <li><span class="footer-nav-link">Пн – Чт, Вс: 09:00 — 22:00</span></li>
+              <li><span class="footer-nav-link">Пт – Сб: 09:00 — 23:00</span></li>
+              <li><span class="footer-nav-link">Ежедневно с 09:00</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2024–2026 Кафе «Тефити». Все права защищены.
+        </div>
+        <div class="mono-note">
+          г. Краснодар, ул. Красная, 98
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

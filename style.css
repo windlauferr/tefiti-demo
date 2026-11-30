@@ -1,0 +1,1353 @@
+/* ==========================================================================
+   FLORA CAFÉ / TEFITI — DESIGN SYSTEM STYLES
+   Compliant with DESIGN.md
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties / Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces & Backgrounds */
+  --bg-base: #F5F0E6;
+  --bg-secondary: #EDE4D3;
+  --bg-surface: #FAF7F2;
+  --bg-overlay: rgba(58, 35, 28, 0.45);
+
+  /* Typography Colors */
+  --text-primary: #3A231C;
+  --text-secondary: #7D6559;
+  --text-muted: #A38E83;
+  --text-inverse: #FAF7F2;
+
+  /* Accents & Brand */
+  --accent-primary: #8B2C24;
+  --accent-primary-hover: #5C1A14;
+  --accent-dark: #3A231C;
+  --accent-matcha: #5C6B33;
+  --accent-caramel: #C88A4B;
+
+  /* Borders & Dividers */
+  --border-color: #DCCFBE;
+  --border-subtle: rgba(58, 35, 28, 0.12);
+  --border-focus: #8B2C24;
+
+  /* Fonts */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', Consolas, 'Courier New', monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --section-spacing-desktop: 140px;
+  --section-spacing-mobile: 80px;
+
+  /* Transitions */
+  --transition-fast: 200ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-smooth: 350ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-reveal: 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Defaults
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.65;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Paper Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(58, 35, 28, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  z-index: 9999;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Hierarchy (per DESIGN.md)
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: clamp(2.375rem, 5vw, 3.75rem); /* 38px to 60px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem); /* 28px to 38px */
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--accent-primary);
+  font-style: italic;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem); /* 20px to 24px */
+  line-height: 1.30;
+  letter-spacing: 0;
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.65;
+}
+
+.story-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem); /* 18px */
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.mono-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout & Containers
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 4rem); /* 20px to 64px */
+  padding-right: clamp(1.25rem, 4vw, 4rem);
+}
+
+.section {
+  padding-top: clamp(4.5rem, 9vw, 8.75rem); /* 72px to 140px */
+  padding-bottom: clamp(4.5rem, 9vw, 8.75rem);
+  position: relative;
+  scroll-margin-top: 85px;
+}
+
+.section-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons & Interactive Elements (Strictly 0px radius, no drop shadows)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 13px 26px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 0px;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--text-inverse);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--text-inverse);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Top Notification Bar / Utility Header (Strict Single Line)
+   -------------------------------------------------------------------------- */
+.top-bar {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 9px 0;
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+  gap: 1.5rem;
+}
+
+.top-schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-schedule .clock-icon {
+  color: var(--accent-primary);
+}
+
+.top-contacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.top-contacts a:hover {
+  color: var(--accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Main Site Header (Strict Single Line, Beautifully Aligned)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-base);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast);
+}
+
+.site-header.scrolled {
+  background-color: rgba(245, 240, 230, 0.98);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+  white-space: nowrap;
+}
+
+/* Clean Brand Logo: Single word Tefiti, no subtitle */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.brand:hover {
+  opacity: 0.85;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 2.375rem; /* 38px */
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Navigation Links: Spaced Elegantly on Right */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.75rem, 3.2vw, 3rem);
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  position: relative;
+  padding: 8px 0;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--accent-primary);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent-primary);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  padding: 0 6px;
+}
+
+.mobile-toggle span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background-color: var(--text-primary);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero Section
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+  background-color: var(--bg-base);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-title {
+  margin-bottom: 1.5rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.hero-desc {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 2.25rem;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.75rem;
+  width: 100%;
+}
+
+.hero-stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-style: italic;
+  color: var(--accent-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Hero Visual Box: Actual Yandex Maps photo */
+.hero-visual {
+  position: relative;
+}
+
+.hero-image-wrap {
+  position: relative;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.hero-image-wrap:hover img {
+  transform: scale(1.02);
+}
+
+.hero-image-caption {
+  padding: 10px 16px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   9. Ticker / Features Ribbon
+   -------------------------------------------------------------------------- */
+.features-ribbon {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.ribbon-track {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.ribbon-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ribbon-item .bullet {
+  color: var(--accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   10. Menu Section (Matches cafe ref layout strictly)
+   -------------------------------------------------------------------------- */
+.menu-section {
+  background-color: var(--bg-base);
+}
+
+.menu-grid-layout {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+/* Left Column: Manifesto & Image */
+.menu-left-col {
+  position: sticky;
+  top: 100px;
+}
+
+.menu-section-heading {
+  margin-bottom: 1rem;
+}
+
+.menu-intro-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+
+.menu-featured-card {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 8px;
+}
+
+.menu-featured-img-wrap {
+  overflow: hidden;
+  height: 320px;
+}
+
+.menu-featured-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.menu-featured-card:hover .menu-featured-img-wrap img {
+  transform: scale(1.02);
+}
+
+.menu-featured-info {
+  padding: 10px 4px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Menu Category Filter Pills */
+.menu-categories-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.75rem;
+}
+
+.category-pill {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 0;
+  transition: all var(--transition-fast);
+}
+
+.category-pill:hover, .category-pill.active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+/* Right Column: Menu Items Grid */
+.menu-right-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 2.5rem;
+}
+
+.menu-category-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-category-title {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.menu-category-title span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.menu-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+/* Single Item Row */
+.menu-item-row {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.menu-item-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item-name {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  padding: 2px 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.badge-matcha {
+  background-color: rgba(92, 107, 51, 0.15);
+  color: var(--accent-matcha);
+  border: 1px solid var(--accent-matcha);
+}
+
+.badge-hit {
+  background-color: rgba(139, 44, 36, 0.12);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+.menu-item-price {
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.menu-item-desc {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+/* Bottom Organic Hand-Drawn Divider */
+.menu-bottom-divider {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.menu-bottom-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 120px;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.menu-doodle-anchor {
+  position: absolute;
+  top: -24px;
+  right: 0;
+  width: 90px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.menu-doodle-svg {
+  width: 75px;
+  height: 60px;
+  stroke: var(--accent-primary);
+  fill: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Signature Desserts Showcase (Real Tefiti Photos from Yandex Maps)
+   -------------------------------------------------------------------------- */
+.desserts-showcase {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.desserts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.desserts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.dessert-card {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-base);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.dessert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.dessert-card-img {
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dessert-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.dessert-card:hover .dessert-card-img img {
+  transform: scale(1.02);
+}
+
+.dessert-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.dessert-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.dessert-card-desc {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.dessert-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+.dessert-price {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   12. About & Atmosphere Section
+   -------------------------------------------------------------------------- */
+.about-section {
+  background-color: var(--bg-base);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.about-photo-frame {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 8px;
+}
+
+.about-photo-wrap {
+  height: 460px;
+  overflow: hidden;
+}
+
+.about-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.about-photo-frame:hover .about-photo-wrap img {
+  transform: scale(1.02);
+}
+
+.about-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.perk-card {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 1.6rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.perk-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.perk-title {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.perk-desc {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   13. Guest Reviews Section (Clean & Authentic, No 5-star clutter)
+   -------------------------------------------------------------------------- */
+.reviews-section {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reviews-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+}
+
+.reviews-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.review-card {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-quote {
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.review-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+.review-author-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   14. Contacts Section (Pure Cafe Contacts, No Booking Clutter)
+   -------------------------------------------------------------------------- */
+.contacts-section {
+  background-color: var(--bg-base);
+}
+
+.contacts-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: stretch;
+}
+
+.contacts-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-info-card {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 1.75rem;
+  transition: border-color var(--transition-fast);
+}
+
+.contact-info-card:hover {
+  border-color: var(--accent-primary);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  margin-bottom: 8px;
+}
+
+.contact-value {
+  font-family: var(--font-body);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  font-style: normal;
+  color: var(--text-primary);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.contact-value.phone-value {
+  font-size: 1.5rem; /* 24px */
+  letter-spacing: 0.03em;
+}
+
+.contact-phone-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color var(--transition-fast);
+}
+
+.contact-phone-link:hover {
+  color: var(--accent-primary);
+}
+
+.contact-sub {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.contact-action-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* Contacts Visual Photo Frame */
+.contacts-visual-frame {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contacts-photo-wrap {
+  flex-grow: 1;
+  min-height: 380px;
+  overflow: hidden;
+  position: relative;
+}
+
+.contacts-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.contacts-visual-frame:hover .contacts-photo-wrap img {
+  transform: scale(1.02);
+}
+
+.contacts-caption {
+  padding: 12px 6px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   15. Site Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 4.5rem 0 2.5rem;
+  position: relative;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.footer-brand {
+  max-width: 360px;
+}
+
+.footer-brand p {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.footer-links-group {
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.footer-nav-link:hover {
+  color: var(--accent-primary);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   16. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .hero-image-wrap img {
+    height: 380px;
+  }
+
+  .menu-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-left-col {
+    position: static;
+  }
+
+  .desserts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 840px) {
+  .top-bar-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    white-space: normal;
+  }
+
+  .header-inner {
+    height: 68px;
+  }
+
+  .section {
+    scroll-margin-top: 69px;
+  }
+
+  .top-contacts {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 1rem;
+  }
+
+  .top-contacts a {
+    white-space: nowrap;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-base);
+    flex-direction: column;
+    gap: 0;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    max-height: calc(100vh - 69px);
+    max-height: calc(100dvh - 69px);
+    overflow-y: auto;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu .nav-link {
+    flex-shrink: 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .header-actions .btn {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-right-col {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .desserts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .footer-links-group {
+    gap: 2rem;
+  }
+
+  .category-pill {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .about-perks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
