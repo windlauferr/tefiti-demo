@@ -16,10 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
 function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
+  const topBar = document.querySelector('.top-bar');
+  const mobileHeader = window.matchMedia('(max-width: 840px)');
 
   const updateHeader = () => {
-    const safeTop = Number.parseFloat(getComputedStyle(header).top) || 0;
-    header.classList.toggle('stuck', header.getBoundingClientRect().top <= safeTop + 1);
+    const safeTop = Number.parseFloat(getComputedStyle(header).getPropertyValue('--header-safe-top')) || 0;
+    header.classList.toggle('stuck', mobileHeader.matches && topBar?.getBoundingClientRect().bottom <= safeTop);
     if (window.scrollY > 30) {
       header.classList.add('scrolled');
     } else {

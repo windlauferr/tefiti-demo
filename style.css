@@ -321,15 +321,6 @@ p {
   transition: background-color var(--transition-fast);
 }
 
-.site-header.stuck::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 100%;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--bg-base);
-  pointer-events: none;
-}
-
 .site-header.scrolled {
   background-color: rgba(245, 240, 230, 0.98);
   backdrop-filter: blur(10px);
@@ -1251,6 +1242,24 @@ p {
 }
 
 @media (max-width: 840px) {
+  .site-header {
+    position: relative;
+    top: 0;
+    --header-safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site-header.stuck {
+    position: fixed;
+    inset: 0 0 auto;
+    padding-top: var(--header-safe-top);
+    background-color: var(--bg-base);
+    backdrop-filter: none;
+  }
+
+  .site-header.stuck + main {
+    margin-top: 69px;
+  }
+
   .top-bar-inner {
     flex-direction: column;
     text-align: center;
