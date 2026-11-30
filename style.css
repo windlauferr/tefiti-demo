@@ -1,56 +1,38 @@
-/* ==========================================================================
-   FLORA CAFÉ / TEFITI — DESIGN SYSTEM STYLES
-   Compliant with DESIGN.md
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. CSS Custom Properties / Design Tokens
-   -------------------------------------------------------------------------- */
 :root {
-  /* Surfaces & Backgrounds */
   --bg-base: #F5F0E6;
   --bg-secondary: #EDE4D3;
   --bg-surface: #FAF7F2;
   --bg-overlay: rgba(58, 35, 28, 0.45);
 
-  /* Typography Colors */
   --text-primary: #3A231C;
   --text-secondary: #7D6559;
   --text-muted: #A38E83;
   --text-inverse: #FAF7F2;
 
-  /* Accents & Brand */
   --accent-primary: #8B2C24;
   --accent-primary-hover: #5C1A14;
   --accent-dark: #3A231C;
   --accent-matcha: #5C6B33;
   --accent-caramel: #C88A4B;
 
-  /* Borders & Dividers */
   --border-color: #DCCFBE;
   --border-subtle: rgba(58, 35, 28, 0.12);
   --border-focus: #8B2C24;
 
-  /* Fonts */
   --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', Consolas, 'Courier New', monospace;
 
-  /* Layout & Spacing */
   --container-max: 1200px;
   --container-narrow: 760px;
   --section-spacing-desktop: 140px;
   --section-spacing-mobile: 80px;
 
-  /* Transitions */
   --transition-fast: 200ms cubic-bezier(0.25, 1, 0.5, 1);
   --transition-smooth: 350ms cubic-bezier(0.25, 1, 0.5, 1);
   --transition-reveal: 750ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* --------------------------------------------------------------------------
-   2. Reset & Global Defaults
-   -------------------------------------------------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -69,7 +51,7 @@ html {
 body {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 0.9375rem; /* 15px */
+  font-size: 0.9375rem;
   line-height: 1.65;
   background-color: var(--bg-base);
   color: var(--text-primary);
@@ -77,7 +59,6 @@ body {
   position: relative;
 }
 
-/* Keep the paper texture in the document so Safari can sample the pinned header. */
 body::before {
   content: "";
   position: absolute;
@@ -118,9 +99,6 @@ ul, ol {
   list-style: none;
 }
 
-/* --------------------------------------------------------------------------
-   3. Typography Hierarchy (per DESIGN.md)
-   -------------------------------------------------------------------------- */
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-heading);
   font-weight: 400;
@@ -128,13 +106,13 @@ h1, h2, h3, h4, .font-serif {
 }
 
 h1 {
-  font-size: clamp(2.375rem, 5vw, 3.75rem); /* 38px to 60px */
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.375rem); /* 28px to 38px */
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem);
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--accent-primary);
@@ -142,7 +120,7 @@ h2 {
 }
 
 h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem); /* 20px to 24px */
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.30;
   letter-spacing: 0;
   font-style: italic;
@@ -151,20 +129,20 @@ h3 {
 
 p {
   color: var(--text-secondary);
-  font-size: 0.9375rem; /* 15px */
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
 .story-text {
   font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 1.8vw, 1.25rem); /* 18px */
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
   line-height: 1.6;
   color: var(--text-primary);
 }
 
 .mono-note {
   font-family: var(--font-mono);
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--text-secondary);
@@ -172,7 +150,7 @@ p {
 
 .eyebrow {
   font-family: var(--font-body);
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -181,22 +159,19 @@ p {
   margin-bottom: 0.75rem;
 }
 
-/* --------------------------------------------------------------------------
-   4. Layout & Containers
-   -------------------------------------------------------------------------- */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1.25rem, 4vw, 4rem); /* 20px to 64px */
+  padding-left: clamp(1.25rem, 4vw, 4rem);
   padding-right: clamp(1.25rem, 4vw, 4rem);
   padding-left: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px));
   padding-right: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-right, 0px));
 }
 
 .section {
-  padding-top: clamp(4.5rem, 9vw, 8.75rem); /* 72px to 140px */
+  padding-top: clamp(4.5rem, 9vw, 8.75rem);
   padding-bottom: clamp(4.5rem, 9vw, 8.75rem);
   position: relative;
   scroll-margin-top: calc(85px + env(safe-area-inset-top, 0px));
@@ -210,9 +185,6 @@ p {
   background-color: var(--bg-surface);
 }
 
-/* --------------------------------------------------------------------------
-   5. Buttons & Interactive Elements (Strictly 0px radius, no drop shadows)
-   -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -220,7 +192,7 @@ p {
   gap: 0.5rem;
   padding: 13px 26px;
   font-family: var(--font-body);
-  font-size: 0.8125rem; /* 13px */
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -268,9 +240,6 @@ p {
   font-size: 0.75rem;
 }
 
-/* --------------------------------------------------------------------------
-   6. Top Notification Bar / Utility Header (Strict Single Line)
-   -------------------------------------------------------------------------- */
 .top-bar {
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
@@ -309,9 +278,6 @@ p {
   color: var(--accent-primary);
 }
 
-/* --------------------------------------------------------------------------
-   7. Main Site Header (Strict Single Line, Beautifully Aligned)
-   -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -334,7 +300,6 @@ p {
   white-space: nowrap;
 }
 
-/* Clean Brand Logo: Single word Tefiti, no subtitle */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -348,7 +313,7 @@ p {
 
 .brand-title {
   font-family: var(--font-heading);
-  font-size: 2.375rem; /* 38px */
+  font-size: 2.375rem;
   font-style: italic;
   font-weight: 500;
   line-height: 1;
@@ -357,7 +322,6 @@ p {
   margin: 0;
 }
 
-/* Navigation Links: Spaced Elegantly on Right */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -368,7 +332,7 @@ p {
 
 .nav-link {
   font-family: var(--font-body);
-  font-size: 0.8125rem; /* 13px */
+  font-size: 0.8125rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -403,7 +367,6 @@ p {
   align-items: center;
 }
 
-/* Mobile Toggle */
 .mobile-toggle {
   display: none;
   flex-direction: column;
@@ -424,9 +387,6 @@ p {
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-/* --------------------------------------------------------------------------
-   8. Hero Section
-   -------------------------------------------------------------------------- */
 .hero {
   padding-top: 3.5rem;
   padding-bottom: 4rem;
@@ -497,7 +457,6 @@ p {
   letter-spacing: 0.04em;
 }
 
-/* Hero Visual Box: Actual Yandex Maps photo */
 .hero-visual {
   position: relative;
 }
@@ -529,9 +488,6 @@ p {
   align-items: center;
 }
 
-/* --------------------------------------------------------------------------
-   9. Ticker / Features Ribbon
-   -------------------------------------------------------------------------- */
 .features-ribbon {
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
@@ -563,9 +519,6 @@ p {
   color: var(--accent-primary);
 }
 
-/* --------------------------------------------------------------------------
-   10. Menu Section (Matches cafe ref layout strictly)
-   -------------------------------------------------------------------------- */
 .menu-section {
   background-color: var(--bg-base);
 }
@@ -577,7 +530,6 @@ p {
   align-items: start;
 }
 
-/* Left Column: Manifesto & Image */
 .menu-left-col {
   position: sticky;
   top: 100px;
@@ -624,7 +576,6 @@ p {
   align-items: center;
 }
 
-/* Menu Category Filter Pills */
 .menu-categories-nav {
   display: flex;
   flex-wrap: wrap;
@@ -651,7 +602,6 @@ p {
   color: var(--text-inverse);
 }
 
-/* Right Column: Menu Items Grid */
 .menu-right-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -685,7 +635,6 @@ p {
   gap: 1.125rem;
 }
 
-/* Single Item Row */
 .menu-item-row {
   display: flex;
   flex-direction: column;
@@ -701,7 +650,7 @@ p {
 
 .menu-item-name {
   font-family: var(--font-body);
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -734,7 +683,7 @@ p {
 
 .menu-item-price {
   font-family: var(--font-mono);
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-primary);
   text-align: right;
@@ -743,13 +692,12 @@ p {
 
 .menu-item-desc {
   font-family: var(--font-mono);
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--text-secondary);
   margin-top: 3px;
 }
 
-/* Bottom Organic Hand-Drawn Divider */
 .menu-bottom-divider {
   margin-top: clamp(3rem, 6vw, 5rem);
   display: flex;
@@ -787,9 +735,6 @@ p {
   fill: none;
 }
 
-/* --------------------------------------------------------------------------
-   11. Signature Desserts Showcase (Real Tefiti Photos from Yandex Maps)
-   -------------------------------------------------------------------------- */
 .desserts-showcase {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-color);
@@ -881,9 +826,6 @@ p {
   color: var(--accent-primary);
 }
 
-/* --------------------------------------------------------------------------
-   12. About & Atmosphere Section
-   -------------------------------------------------------------------------- */
 .about-section {
   background-color: var(--bg-base);
 }
@@ -953,9 +895,6 @@ p {
   line-height: 1.55;
 }
 
-/* --------------------------------------------------------------------------
-   13. Guest Reviews from Yandex Maps
-   -------------------------------------------------------------------------- */
 .reviews-section {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
@@ -991,9 +930,6 @@ p {
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   14. Contacts Section (Pure Cafe Contacts, No Booking Clutter)
-   -------------------------------------------------------------------------- */
 .contacts-section {
   background-color: var(--bg-base);
 }
@@ -1034,7 +970,7 @@ p {
 
 .contact-value {
   font-family: var(--font-body);
-  font-size: 1.25rem; /* 20px */
+  font-size: 1.25rem;
   font-weight: 600;
   font-style: normal;
   color: var(--text-primary);
@@ -1044,7 +980,7 @@ p {
 }
 
 .contact-value.phone-value {
-  font-size: 1.5rem; /* 24px */
+  font-size: 1.5rem;
   letter-spacing: 0.03em;
 }
 
@@ -1074,7 +1010,6 @@ p {
   margin-top: 0.5rem;
 }
 
-/* Contacts Visual Photo Frame */
 .contacts-visual-frame {
   border: 1px solid var(--border-color);
   background-color: var(--bg-surface);
@@ -1111,9 +1046,6 @@ p {
   color: var(--text-secondary);
 }
 
-/* --------------------------------------------------------------------------
-   15. Site Footer
-   -------------------------------------------------------------------------- */
 .site-footer {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
@@ -1186,9 +1118,6 @@ p {
   color: var(--text-muted);
 }
 
-/* --------------------------------------------------------------------------
-   16. Responsive Breakpoints
-   -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1355,7 +1284,6 @@ p {
   }
 }
 
-/* Keep scrolling inside a clipped web layer when the native browser does not clip its scroll view. */
 html.contained-scroll {
   overflow: hidden;
 }

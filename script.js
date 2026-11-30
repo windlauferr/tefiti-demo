@@ -1,10 +1,4 @@
-/**
- * FLORA CAFÉ / TEFITI — SCRIPTS
- * Implements mobile navigation, sticky header, menu filtering and smooth scrolling.
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-  // Telegram's native web view exposes its browser bridge before page scripts run.
   const telegramBrowser = typeof window.TelegramWebviewProxy?.postEvent === 'function';
   const useContainedScroll = telegramBrowser || new URLSearchParams(location.search).get('view') === 'telegram';
   if (useContainedScroll) document.documentElement.classList.add('contained-scroll');
@@ -15,9 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll(useContainedScroll ? document.body : window);
 });
 
-/* --------------------------------------------------------------------------
-   1. Sticky Header Scroll Effect
-   -------------------------------------------------------------------------- */
 function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -39,9 +30,6 @@ function initHeaderScroll() {
   window.addEventListener('resize', updateHeader);
 }
 
-/* --------------------------------------------------------------------------
-   2. Mobile Navigation Menu Toggle
-   -------------------------------------------------------------------------- */
 function initMobileNav() {
   const toggleBtn = document.querySelector('.mobile-toggle');
   const navMenu = document.querySelector('.nav-menu');
@@ -58,7 +46,6 @@ function initMobileNav() {
     if (isOpen && event.detail === 0) navMenu.querySelector('.nav-link')?.focus();
   });
 
-  // Close menu on link click
   navMenu.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => setMenuOpen(false));
   });
@@ -71,9 +58,6 @@ function initMobileNav() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   3. Menu Category Filter Tabs
-   -------------------------------------------------------------------------- */
 function initMenuFilters() {
   const filterPills = document.querySelectorAll('.category-pill');
   const menuCategories = document.querySelectorAll('.menu-category-block');
@@ -99,9 +83,6 @@ function initMenuFilters() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   4. Smooth Navigation & Active Anchor Tracking
-   -------------------------------------------------------------------------- */
 function initSmoothScroll(scrollContainer) {
   const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
   const sections = document.querySelectorAll('section[id]');
